@@ -1,0 +1,39 @@
+{
+  "name": "zioncore-observatory-standalone",
+  "version": "1.0.0",
+  "description": "🔮 Living Revelation Observatory - Universal Platform-Independent Dashboard for all Zioncore Engines",
+  "author": "HRH Saint Tariro Masawi",
+  "license": "Proprietary",
+  "keywords": [
+    "zioncore",
+    "observatory",
+    "revelation",
+    "dashboard",
+    "real-time",
+    "frontend",
+    "standalone"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tariromasawi/zioncore-observatory-standalone"
+  },
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server",
+    "build": "echo 'No build step required - static files only'",
+    "deploy:github-pages": "git push origin main",
+    "deploy:netlify": "netlify deploy --prod",
+    "deploy:vercel": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "files": [
+    "index.html",
+    "app.js",
+    "README.md"
+  ]
+}
