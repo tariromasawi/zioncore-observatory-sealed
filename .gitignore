@@ -1,0 +1,25 @@
+# Sealed System Gitignore
+# Only temporary files are ignored - sealed files are permanent
+
+# Temporary
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Node (optional for future expansion)
+node_modules/
+package-lock.json
+
+# Environment (secrets never committed)
+.env
+.env.local
+
+# Logs (but audit logs are committed)
+*.log
+!.seal-audit.log
+!.seal-health.log
+
+# OS
+Thumbs.db
