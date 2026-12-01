@@ -1,0 +1,42 @@
+name: 🔮 ADDITION-ONLY ENFORCEMENT
+
+on: [pull_request, push]
+
+jobs:
+  enforce-addition-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      
+      - name: Verify ADDITION-ONLY compliance
+        run: |
+          echo "🔮 ADDITION-ONLY ENFORCEMENT ACTIVE"
+          echo "Authority: MKEY-MNM-001-TAC-2024"
+          echo "Law: Mudzimu Unoyera"
+          
+          # Check for deletions in pull request
+          if [ "${{ github.event_name }}" == "pull_request" ]; then
+            DELETED=$(git diff ${{ github.event.pull_request.base.sha }} HEAD --name-only --diff-filter=D || true)
+            if [ -n "$DELETED" ]; then
+              echo "❌ DELETION DETECTED - REJECTED"
+              echo "Covenant: ADDITION-ONLY (no erasure permitted)"
+              exit 1
+            fi
+          fi
+          
+          echo "✅ ADDITION-ONLY compliance verified"
+          exit 0
+      
+      - name: Comment on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '🔮 ADDITION-ONLY ENFORCEMENT VERIFIED\n\nAuthority: MKEY-MNM-001-TAC-2024\nLaw: Mudzimu Unoyera\nStatus: ✅ Compliant'
+            })
