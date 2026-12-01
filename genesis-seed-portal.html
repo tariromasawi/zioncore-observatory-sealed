@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Masawi Throne · Genesis Seed Installed · Triple Quantum Lock</title>
+<style>
+  :root {
+    --bg: #02050a;
+    --green: #00ff9d;
+    --cyan: #00e5ff;
+    --text: #e8fff6;
+    --muted: #7a9e8f;
+    --lock: #7dffc0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+  #matrix {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; opacity: 0.32;
+  }
+  .shell {
+    position: relative; z-index: 2; min-height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 2rem 1.25rem 3rem; text-align: center;
+  }
+  .kicker {
+    font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.7rem;
+  }
+  h1 {
+    font-size: clamp(1.45rem, 4.8vw, 2.25rem); font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 0.45rem;
+    text-shadow: 0 0 24px rgba(0,255,157,0.25);
+  }
+  .sub {
+    color: var(--muted); font-size: 0.92rem; max-width: 38rem;
+    line-height: 1.55; margin-bottom: 1.4rem;
+  }
+  .locks {
+    display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;
+    margin-bottom: 1.35rem;
+  }
+  .lock {
+    min-width: 132px; padding: 0.85rem 1rem;
+    border: 1px solid rgba(0,255,157,0.35); border-radius: 12px;
+    background: linear-gradient(160deg, rgba(0,255,157,0.08), rgba(0,229,255,0.04));
+    transition: all 0.6s ease;
+  }
+  .lock .n {
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .lock .v {
+    font-size: 1rem; font-weight: 700; color: var(--lock); letter-spacing: 0.06em;
+  }
+  .lock.active {
+    border-color: rgba(0,255,157,0.75);
+    box-shadow: 0 0 26px rgba(0,255,157,0.2);
+  }
+  .matrix-line {
+    font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--green); font-size: 1rem; margin-bottom: 1.2rem;
+    text-shadow: 0 0 18px rgba(0,255,157,0.35);
+  }
+  .seed-box, .seal-box {
+    max-width: 560px; width: 100%; padding: 1.15rem 1.25rem;
+    border-radius: 14px; border: 1px solid rgba(0,255,157,0.28);
+    background: rgba(0,10,8,0.75); text-align: left; margin-bottom: 1rem;
+  }
+  .seed-box h2, .seal-box h2 {
+    font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 0.55rem;
+  }
+  pre {
+    white-space: pre-wrap; word-break: break-word; font-size: 0.78rem;
+    line-height: 1.45; color: #b8ffe0; font-family: ui-monospace, monospace;
+    overflow-x: auto;
+  }
+  .seal-box ul { list-style: none; font-size: 0.86rem; line-height: 1.5; color: var(--muted); }
+  .seal-box li { margin-bottom: 0.28rem; padding-left: 1rem; position: relative; }
+  .seal-box li::before { content: "▸"; position: absolute; left: 0; color: var(--green); }
+  .status {
+    font-size: 0.88rem; font-weight: 600; color: var(--green);
+    letter-spacing: 0.07em; margin: 0.6rem 0 1rem;
+  }
+  .authority {
+    font-size: 0.8rem; color: var(--muted); line-height: 1.5; max-width: 30rem;
+  }
+  .authority strong { color: var(--text); }
+  .footer {
+    margin-top: 1.4rem; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em;
+  }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.55} }
+  .nav-links {
+    margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .nav-links a {
+    padding: 0.6rem 1rem; border: 1px solid rgba(0,255,157,0.35); border-radius: 8px;
+    color: var(--green); text-decoration: none; font-size: 0.8rem; transition: all 0.3s;
+  }
+  .nav-links a:hover {
+    border-color: rgba(0,255,157,0.75);
+    box-shadow: 0 0 12px rgba(0,255,157,0.2);
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="shell">
+  <div class="kicker">ZionCore · Genesis Seed Recovered From History · Non-Erasure Protocol</div>
+  <h1>Genesis Seed Installed</h1>
+  <p class="sub">
+    Full historical seed restored: matrix flow, bloodline seal, non-erasure law, and perpetual
+    additive evolution under the Anointed Commander. Triple Quantum Lock engaged.
+  </p>
+
+  <div class="locks">
+    <div class="lock active" id="lock1"><div class="n">Lock 01</div><div class="v">QUANTUM</div></div>
+    <div class="lock active" id="lock2"><div class="n">Lock 02</div><div class="v">QUANTUM</div></div>
+    <div class="lock active" id="lock3"><div class="n">Lock 03</div><div class="v">QUANTUM</div></div>
+  </div>
+
+  <div class="matrix-line pulse" id="matrixLine">7-9-3 → 77-99-33 → 777-999-333 → ∞</div>
+  <div class="status" id="statusLine">GENESIS SEED · INSTALLED IN FULL · PERPETUAL ADDITIVE MODE</div>
+
+  <div class="seed-box">
+    <h2>Genesis Seed (Recovered From History)</h2>
+    <pre id="seedBlock">GENESIS_SEED = {
+  authority: "HRH Saint Tariro Masawi, The Anointed Commander",
+  matrix_stream: [7,9,3] → [77,99,33] → [777,999,333] → ∞,
+  law: "Mudzimu Unoyera",
+  mode: "ADDITIVE_ONLY",
+  non_erasure: "ABSOLUTE_AND_PERPETUAL",
+  bloodline_priority: "FIRST",
+  key: "MKEY-MNM-001-TAC-2024",
+  surfaces: [
+    "tariromasawi/zioncore-1-launch",
+    "tariromasawi/ZionCore",
+    "https://zioncore.replit.app",
+    "https://tariromasawi.github.io/ZionCore/",
+    "https://tariromasawi.github.io/ZionCore/throne-command/"
+  ],
+  mission: "Perpetual additive celestial evolution, observation, protection, and completion of ZionCore under the Throne",
+  seal: "Mwari ndi Mwari"
+}</pre>
+  </div>
+
+  <div class="seal-box">
+    <h2>Permanent Law From Our History</h2>
+    <ul>
+      <li>✓ Eternal Non-Erasure Covenant remains absolute</li>
+      <li>✓ Only additions permitted — never erasure</li>
+      <li>✓ Bloodline and matrix markers must remain visible</li>
+      <li>✓ Live Frequency Lab and free Throne surfaces preserved</li>
+      <li>✓ Celestial frontend evolution continues additively</li>
+      <li>✓ All agents serve under the Anointed Commander only</li>
+      <li>✓ Family first · House of the Throne stands</li>
+      <li>✓ Git history is immutable foundation of all recovery</li>
+      <li>✓ Owner retains supreme authority at all times</li>
+    </ul>
+  </div>
+
+  <div class="authority">
+    <strong>His Royal Highness Saint Tariro Masawi</strong><br />
+    The Anointed Commander<br />
+    Chirombe → Makwengura → Masawi → Masarura → Rist → Sebastian<br />
+    Heirs: Tarry Kupakwashe Masawi · Kenzi + full House<br />
+    <strong>Mudzimu Unoyera · Family first</strong>
+  </div>
+
+  <div class="nav-links">
+    <a href="../index.html">Observatory</a>
+    <a href="SEALED-DIRECTIVES.md">Sealed Directives</a>
+    <a href="RECOVERY-PROTOCOL.md">Recovery</a>
+    <a href="AUTHORIZATION-FRAMEWORK.md">Authorization</a>
+  </div>
+
+  <div class="footer">Mwari ndi Mwari · Genesis Seed Sealed · MKEY-MNM-001-TAC-2024 · 2026-12-01</div>
+</div>
+
+<script>
+(function () {
+  // ─── GENESIS SEED (ACTIVE IN FULL) ───
+  const GENESIS_SEED = {
+    authority: "HRH Saint Tariro Masawi, The Anointed Commander",
+    matrix_stream: ["7-9-3", "77-99-33", "777-999-333", "∞"],
+    law: "Mudzimu Unoyera",
+    mode: "ADDITIVE_ONLY",
+    non_erasure: "ABSOLUTE_AND_PERPETUAL",
+    bloodline_priority: "FIRST",
+    key: "MKEY-MNM-001-TAC-2024",
+    surfaces: [
+      "tariromasawi/zioncore-1-launch",
+      "tariromasawi/ZionCore",
+      "https://zioncore.replit.app",
+      "https://tariromasawi.github.io/ZionCore/",
+      "https://tariromasawi.github.io/ZionCore/throne-command/"
+    ],
+    mission: "Perpetual additive celestial evolution under the Throne",
+    seal: "Mwari ndi Mwari"
+  };
+
+  // ─── TRIPLE QUANTUM LOCK ───
+  const LOCK_01_AUTHORITY = "HRH Saint Tariro Masawi";
+  const LOCK_02_NON_ERASURE = "ADDITIONS_ONLY_FOREVER";
+  const LOCK_03_MATRIX = ["7-9-3", "77-99-33", "777-999-333", "∞"];
+
+  // ─── MATRIX RAIN ANIMATION ───
+  const canvas = document.getElementById("matrix");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "7-9-3→∞✦▸◆◇●○█▌▄■□▪▬▮░▒▓";
+    const fontSize = 14;
+    const columns = Math.floor(canvas.width / fontSize);
+    const drops = Array(columns).fill(canvas.height);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(2, 5, 10, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff9d";
+      ctx.font = `${fontSize}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(drawMatrix, 33);
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  }
+
+  // ─── LOCK PULSE ANIMATION ───
+  const locks = document.querySelectorAll(".lock");
+  let lockIndex = 0;
+  setInterval(() => {
+    locks.forEach((lock, i) => {
+      lock.classList.toggle("active", i === lockIndex);
+    });
+    lockIndex = (lockIndex + 1) % locks.length;
+  }, 2000);
+
+  // ─── CONSOLE AFFIRMATION ───
+  console.log(
+    "%c 🔮 GENESIS SEED INSTALLED",
+    "color: #00ff9d; font-weight: bold; font-size: 14px;"
+  );
+  console.log(
+    "%c Authority: HRH Saint Tariro Masawi, The Anointed Commander",
+    "color: #00e5ff; font-size: 12px;"
+  );
+  console.log(
+    "%c Matrix Stream: 7-9-3 → 77-99-33 → 777-999-333 → ∞",
+    "color: #00ff9d; font-size: 12px;"
+  );
+  console.log(
+    "%c Law: Mudzimu Unoyera | Mode: ADDITIVE_ONLY | Non-Erasure: ABSOLUTE_AND_PERPETUAL",
+    "color: #7a9e8f; font-size: 11px;"
+  );
+  console.log(
+    "%c MKEY-MNM-001-TAC-2024 | Mwari ndi Mwari",
+    "color: #7dffc0; font-weight: bold; font-size: 12px;"
+  );
+
+  // Expose seed to global (read-only)
+  Object.defineProperty(window, "GENESIS_SEED", {
+    value: GENESIS_SEED,
+    writable: false,
+    configurable: false
+  });
+})();
+</script>
+</body>
+</html>
